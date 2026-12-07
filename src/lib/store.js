@@ -1,5 +1,5 @@
 // File: src/lib/store.js
-import { getProxyUrl } from "./util.js";
+import { getProxyUrl, esc } from "./util.js";
 
 // --- 1. INISIALISASI KERANJANG DARI PENYIMPANAN BROWSER ---
 // Mengambil data lama jika ada, atau buat array kosong jika baru
@@ -35,8 +35,9 @@ window.showNotification = (message, type = "success") => {
 
   toast.className = `bento-card p-4 flex items-center gap-3 bg-white shadow-xl border pointer-events-auto w-full transition-colors duration-300 translate-y-2 opacity-0 ${borderClass}`;
   toast.innerHTML = `<i class="${iconClass} text-xl shrink-0"></i>
-    <p class="text-xs font-semibold text-slate-800 flex-grow leading-tight">${message}</p>
+    <p class="text-xs font-semibold text-slate-800 flex-grow leading-tight"></p>
     <button onclick="this.parentElement.remove()" aria-label="Tutup notifikasi" class="text-slate-400 hover:text-slate-900 text-lg cursor-pointer"><i class="ri-close-line"></i></button>`;
+  toast.querySelector("p").textContent = message;
 
   container.appendChild(toast);
 
@@ -152,9 +153,9 @@ window.renderCart = () => {
 
     htmlBuffer += `
       <div class="flex gap-4 p-3 border border-slate-100 bg-slate-50/50 rounded-xl">
-          <img src="${proxiedImg}" class="w-12 h-12 object-contain bg-white rounded border border-slate-100 p-1">
+          <img src="${esc(proxiedImg)}" alt="${esc(item.product.name)}" class="w-12 h-12 object-contain bg-white rounded border border-slate-100 p-1">
           <div class="flex-grow space-y-1 text-xs">
-              <h4 class="font-bold text-slate-800 line-clamp-1">${item.product.name}</h4>
+              <h4 class="font-bold text-slate-800 line-clamp-1">${esc(item.product.name)}</h4>
               <p class="font-semibold text-red-600">${formatRupiah(item.product.price)}</p>
               <div class="flex items-center justify-between pt-1">
                   <div class="flex items-center gap-2">
@@ -235,10 +236,13 @@ window.openProductDetail = (prodId) => {
 
   const imagesArray = prod.images && prod.images.length > 0 ? prod.images : [prod.image];
 // Hapus class 'scroll-smooth'
-  let sliderHtml = `<div id="slider-detail-${prod.id}" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none w-full h-full relative items-center">`;
+  let sliderHtml = `<div id="slider-detail-${esc(prod.id)}" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none w-full h-full relative items-center">`;
   imagesArray.forEach((imgUrl, idx) => {
      // Tambahkan class 'snap-always' agar selalu mengerem di setiap foto
-     sliderHtml += `<div class="w-full h-full shrink-0 snap-center snap-always flex items-center justify-center p-2"><img src="${getProxyUrl(imgUrl)}" data-image-index="${idx}" onclick="openLightbox('${prod.id}', ${idx})" class="max-h-full max-w-full object-contain cursor-zoom-in hover:scale-105 transition-transform duration-300"></div>`;
+     const altText = imagesArray.length > 1
+       ? `${prod.name} - foto ${idx + 1} dari ${imagesArray.length}`
+       : prod.name;
+     sliderHtml += `<div class="w-full h-full shrink-0 snap-center snap-always flex items-center justify-center p-2"><img src="${esc(getProxyUrl(imgUrl))}" alt="${esc(altText)}" data-image-index="${idx}" onclick="openLightbox('${prod.id}', ${idx})" class="max-h-full max-w-full object-contain cursor-zoom-in hover:scale-105 transition-transform duration-300"></div>`;
   });
   sliderHtml += `</div>`;
 
@@ -278,7 +282,7 @@ window.openProductDetail = (prodId) => {
   document.getElementById("detail-category").innerText = prod.category;
   
   const condition = prod.condition || "Baru";
-  document.getElementById("detail-brand").innerHTML = `${prod.brand} <span class="mx-1 text-slate-300">•</span> <span class="${condition === "Second" ? "text-orange-700" : "text-emerald-500"}">${condition}</span>`;
+  document.getElementById("detail-brand").innerHTML = `${esc(prod.brand)} <span class="mx-1 text-slate-300">•</span> <span class="${condition === "Second" ? "text-orange-700" : "text-emerald-500"}">${esc(condition)}</span>`;
   document.getElementById("detail-title").innerText = prod.name;
   document.getElementById("detail-price").innerText = formatRupiah(prod.price);
   document.getElementById("detail-description").innerText = prod.description;
@@ -351,7 +355,7 @@ window.scrollSlider = (event, prodId, direction) => {
 
 window.openLightbox = (prodId, startIndex = 0) => {
   if (!prodId || prodId.startsWith("http") || prodId.startsWith("img/")) {
-      document.getElementById("lightbox-slider-container").innerHTML = `<div class="w-full h-full flex items-center justify-center p-4 md:p-12"><img src="${prodId}" class="max-h-full max-w-full object-contain rounded-xl"></div>`;
+      document.getElementById("lightbox-slider-container").innerHTML = `<div class="w-full h-full flex items-center justify-center p-4 md:p-12"><img src="${esc(prodId)}" alt="Foto produk" class="max-h-full max-w-full object-contain rounded-xl"></div>`;
       document.getElementById("lightbox-nav").classList.add("hidden");
       document.getElementById("lightbox-indicator").classList.add("hidden");
   } else {
@@ -360,9 +364,12 @@ window.openLightbox = (prodId, startIndex = 0) => {
 
       const imagesArray = prod.images && prod.images.length > 0 ? prod.images : [prod.image];
       let sliderHtml = `<div id="slider-lightbox" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none w-full h-full items-center">`;
-      imagesArray.forEach((imgUrl) => {
+      imagesArray.forEach((imgUrl, idx) => {
         // Tambahkan class 'snap-always' di sini juga
-        sliderHtml += `<div class="w-full h-full shrink-0 snap-center snap-always flex items-center justify-center p-2 md:p-12"><img src="${getProxyUrl(imgUrl)}" class="max-h-full max-w-full object-contain rounded-xl"></div>`;
+        const altText = imagesArray.length > 1
+          ? `${prod.name} - foto ${idx + 1} dari ${imagesArray.length}`
+          : prod.name;
+        sliderHtml += `<div class="w-full h-full shrink-0 snap-center snap-always flex items-center justify-center p-2 md:p-12"><img src="${esc(getProxyUrl(imgUrl))}" alt="${esc(altText)}" class="max-h-full max-w-full object-contain rounded-xl"></div>`;
       });
       sliderHtml += `</div>`;
 

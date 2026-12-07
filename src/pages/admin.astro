@@ -521,6 +521,7 @@ import "../styles/globals.css";
                 <img
                   id="preview-art-img"
                   src=""
+                  alt="Pratinjau cover artikel"
                   class="absolute inset-0 w-full h-full object-cover hidden z-10 bg-white p-1"
                 />
                 <div
@@ -713,6 +714,7 @@ import "../styles/globals.css";
     <script>
       // @ts-nocheck
       import { app, db, getProxyUrl } from "../lib/firebase.js";
+      import { esc } from "../lib/util.js";
       import { hapusCache } from "../lib/data.js";
       import {
         getAuth,
@@ -975,14 +977,14 @@ import "../styles/globals.css";
         productPhotos.forEach((photo, idx) => {
           const isNew = photo.type === "new";
           const labelHtml = isNew
-            ? `<span class="absolute bottom-0 inset-x-0 bg-red-600/90 text-white text-[8px] text-center py-0.5">Posisi ${idx + 1} (Baru)</span>`
-            : `<span class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[8px] text-center py-0.5">Posisi ${idx + 1}</span>`;
+            ? `<span class="absolute bottom-0 inset-x-0 bg-red-600/90 text-white text-[8px] text-center py-0.5">Posisi ${esc(idx + 1)} (Baru)</span>`
+            : `<span class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[8px] text-center py-0.5">Posisi ${esc(idx + 1)}</span>`;
           const borderClass = isNew
             ? "border-red-400 border-2"
             : "border-slate-200 border";
           thumbsContainer.innerHTML += `
-                        <div data-id="${photo.id}" class="relative h-16 rounded-lg ${borderClass} overflow-hidden bg-slate-50 group cursor-move">
-                        <img src="${photo.preview}" class="w-full h-full object-contain p-0.5 pointer-events-none">
+                        <div data-id="${esc(photo.id)}" class="relative h-16 rounded-lg ${borderClass} overflow-hidden bg-slate-50 group cursor-move">
+                        <img src="${esc(photo.preview)}" alt="${esc("Foto produk posisi " + (idx + 1))}" class="w-full h-full object-contain p-0.5 pointer-events-none">
                         ${labelHtml}
                         <div class="absolute top-1 left-1 bg-black/40 text-white rounded w-4 h-4 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"><i class="ri-drag-move-fill"></i></div>
                         <button type="button" onclick="window.removePhoto('${photo.id}')" class="absolute top-1 right-1 bg-red-500/90 text-white rounded-full w-4 h-4 flex items-center justify-center text-[10px] shadow-sm cursor-pointer z-10"><i class="ri-close-line"></i></button>
@@ -1152,11 +1154,11 @@ import "../styles/globals.css";
             '<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Produk tidak ditemukan.</td></tr>';
         } else {
           dataToRender.forEach((prod) => {
-            const proxiedImg = window.getProxyUrl(prod.image);
+            const proxiedImg = esc(window.getProxyUrl(prod.image));
             rowsHtml += `
                         <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="px-4 py-3 flex items-center gap-3"><img src="${proxiedImg}" loading="lazy" decoding="async" class="w-10 h-10 object-cover rounded border border-slate-200 bg-white"><div class="max-w-[150px] sm:max-w-xs"><p class="font-bold text-slate-800 truncate">${prod.name}</p><p class="text-[9px] text-slate-400 truncate">${prod.description}</p></div></td>
-                            <td class="px-4 py-3"><div class="flex flex-col items-start gap-1"><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold">${prod.category}</span><span class="text-[10px] font-mono text-slate-500 font-medium pl-1">${prod.brand}</span><span class="px-2 py-0.5 ${prod.condition === "Second" ? "bg-orange-100 text-orange-600" : "bg-emerald-100 text-emerald-600"} rounded text-[9px] font-bold">${prod.condition || "Baru"}</span></div></td>
+                            <td class="px-4 py-3 flex items-center gap-3"><img src="${proxiedImg}" alt="${esc(prod.name)}" loading="lazy" decoding="async" class="w-10 h-10 object-cover rounded border border-slate-200 bg-white"><div class="max-w-[150px] sm:max-w-xs"><p class="font-bold text-slate-800 truncate">${esc(prod.name)}</p><p class="text-[9px] text-slate-400 truncate">${esc(prod.description)}</p></div></td>
+                            <td class="px-4 py-3"><div class="flex flex-col items-start gap-1"><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold">${esc(prod.category)}</span><span class="text-[10px] font-mono text-slate-500 font-medium pl-1">${esc(prod.brand)}</span><span class="px-2 py-0.5 ${prod.condition === "Second" ? "bg-orange-100 text-orange-600" : "bg-emerald-100 text-emerald-600"} rounded text-[9px] font-bold">${esc(prod.condition || "Baru")}</span></div></td>
                             <td class="px-4 py-3 font-bold text-red-600">Rp ${parseInt(prod.price).toLocaleString("id-ID")}</td>
                             <td class="px-4 py-3 text-center">${prod.stock > 0 ? `<span class="text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">${prod.stock}</span>` : `<span class="text-red-600 font-bold bg-red-50 px-2 py-1 rounded">Habis</span>`}</td>
                             <td class="px-4 py-3 text-right"><div class="flex items-center justify-end gap-1"><button onclick="window.editProduct('${prod.id}')" class="w-7 h-7 rounded bg-blue-50 text-blue-600 cursor-pointer"><i class="ri-edit-line"></i></button><button onclick="window.deleteData('${prod.id}', 'products')" class="w-7 h-7 rounded bg-red-50 text-red-600 cursor-pointer"><i class="ri-delete-bin-line"></i></button></div></td>
@@ -1360,12 +1362,12 @@ import "../styles/globals.css";
             '<tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">Belum ada artikel.</td></tr>';
         } else {
           ALL_ARTICLES.forEach((art) => {
-            const proxiedImg = window.getProxyUrl(art.image);
+            const proxiedImg = esc(window.getProxyUrl(art.image));
             rowsHtml += `
                         <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="px-4 py-3 flex items-center gap-3"><img src="${proxiedImg}" loading="lazy" decoding="async" class="w-10 h-10 object-cover rounded border border-slate-200 bg-white"><div class="max-w-[150px] sm:max-w-xs"><p class="font-bold text-slate-800 truncate">${art.title}</p><p class="text-[9px] text-slate-400 truncate">${art.excerpt}</p></div></td>
-                            <td class="px-4 py-3"><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold">${art.readTime}</span></td>
-                            <td class="px-4 py-3 font-mono text-slate-500 text-[10px]">${art.date}</td>
+                            <td class="px-4 py-3 flex items-center gap-3"><img src="${proxiedImg}" alt="${esc(art.title)}" loading="lazy" decoding="async" class="w-10 h-10 object-cover rounded border border-slate-200 bg-white"><div class="max-w-[150px] sm:max-w-xs"><p class="font-bold text-slate-800 truncate">${esc(art.title)}</p><p class="text-[9px] text-slate-400 truncate">${esc(art.excerpt)}</p></div></td>
+                            <td class="px-4 py-3"><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold">${esc(art.readTime)}</span></td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-[10px]">${esc(art.date)}</td>
                             <td class="px-4 py-3 text-right"><div class="flex items-center justify-end gap-1"><button onclick="window.editArticle('${art.id}')" class="w-7 h-7 rounded bg-blue-50 text-blue-600 cursor-pointer"><i class="ri-edit-line"></i></button><button onclick="window.deleteData('${art.id}', 'articles')" class="w-7 h-7 rounded bg-red-50 text-red-600 cursor-pointer"><i class="ri-delete-bin-line"></i></button></div></td>
                         </tr>`;
           });
