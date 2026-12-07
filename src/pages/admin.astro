@@ -828,22 +828,68 @@ import "../styles/globals.css";
         }, 3000);
       };
 
+      const BATAS_UPLOAD_BYTE = 10 * 1024 * 1024; // Samakan dengan MAKS_BYTE di functions/api/upload.js
+      let pesanUploadTerakhir = "";
+
       async function uploadImageToImgBB(file) {
-        const formData = new FormData();
-        formData.append("image", file);
-        try {
-          // Sekarang kita memanggil "karyawan" Cloudflare kita, bukan ImgBB langsung
-          const response = await fetch("/api/upload", {
-            method: "POST",
-            body: formData,
-          });
-          const result = await response.json();
-          if (result.success) return result.data.url;
-          throw new Error("Gagal dari server");
-        } catch (error) {
-          console.error("Upload error:", error);
+        pesanUploadTerakhir = "";
+        const tipeBoleh = [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/gif",
+        ];
+        if (!tipeBoleh.includes(file.type)) {
+          pesanUploadTerakhir =
+            "Format foto tidak didukung. Gunakan JPG, PNG, WebP, atau GIF.";
           return null;
         }
+        if (file.size > BATAS_UPLOAD_BYTE) {
+          pesanUploadTerakhir = "Foto terlalu besar (maksimal 10 MB).";
+          return null;
+        }
+
+        let token;
+        try {
+          token = await auth.currentUser?.getIdToken();
+        } catch {
+          pesanUploadTerakhir =
+            "Sesi login berakhir. Silakan login ulang.";
+          return null;
+        }
+        if (!token) {
+          pesanUploadTerakhir = "Sesi login berakhir. Silakan login ulang.";
+          return null;
+        }
+
+        const formData = new FormData();
+        formData.append("image", file);
+        let response;
+        try {
+          response = await fetch("/api/upload", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            body: formData,
+          });
+        } catch {
+          pesanUploadTerakhir = "Tidak dapat terhubung ke server.";
+          return null;
+        }
+
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+        if (response.ok && result?.success && result?.data?.url) {
+          return result.data.url;
+        }
+        pesanUploadTerakhir =
+          typeof result?.error === "string"
+            ? result.error
+            : "Gagal mengunggah foto.";
+        return null;
       }
 
       window.previewImage = (event, imgId, textId) => {
@@ -1188,7 +1234,7 @@ import "../styles/globals.css";
               const uploadedUrl = await uploadImageToImgBB(photo.file);
               if (!uploadedUrl) {
                 window.showNotification(
-                  `Gagal unggah foto posisi ${i + 1}.`,
+                  `Foto posisi ${i + 1}: ${pesanUploadTerakhir || "gagal diunggah."}`,
                   "error",
                 );
                 btnSave.innerHTML = '<i class="ri-save-line"></i> Simpan Data';
@@ -1343,7 +1389,10 @@ import "../styles/globals.css";
               '<i class="ri-loader-4-line animate-spin"></i> Mengunggah Foto...';
             const uploadedUrl = await uploadImageToImgBB(fileInput.files[0]);
             if (!uploadedUrl) {
-              window.showNotification("Gagal mengunggah foto.", "error");
+              window.showNotification(
+                pesanUploadTerakhir || "Gagal mengunggah foto.",
+                "error",
+              );
               btnSave.innerHTML = '<i class="ri-save-line"></i> Simpan Data';
               btnSave.disabled = false;
               return;
