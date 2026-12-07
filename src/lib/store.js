@@ -72,7 +72,7 @@ window.showNotification = (message, type = "success") => {
     borderClass = "border-red-200";
   }
 
-  toast.className = `bento-card p-4 flex items-center gap-3 bg-white shadow-xl border pointer-events-auto w-full transition-colors duration-300 translate-y-2 opacity-0 ${borderClass}`;
+  toast.className = `bento-card p-4 flex items-center gap-3 bg-white shadow-sm border pointer-events-auto w-full transition-colors duration-300 translate-y-2 opacity-0 ${borderClass}`;
   toast.innerHTML = `<i class="${iconClass} text-xl shrink-0"></i>
     <p class="text-xs font-semibold text-slate-800 flex-grow leading-tight"></p>
     <button onclick="this.parentElement.remove()" aria-label="Tutup notifikasi" class="text-slate-400 hover:text-slate-900 text-lg cursor-pointer"><i class="ri-close-line"></i></button>`;
