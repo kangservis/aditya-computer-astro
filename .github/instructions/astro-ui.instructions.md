@@ -16,8 +16,15 @@ applyTo: "src/pages/**,src/components/**,src/layouts/**,src/lib/store.js"
 
 - Fungsi UI global lewat `window.*` dan dipanggil dengan `onclick="window.xxx()"` (mis. `renderProducts`, `addToCart`, `openProductDetail`, `toggleCart`).
   **Jika mengganti nama/parameter fungsi, cari dan perbarui SEMUA pemanggilnya** (di `.astro` maupun di string template `innerHTML` pada `store.js`, `index.astro`, `admin.astro`).
-- Render daftar memakai template string + `innerHTML`. Untuk field baru berisi teks bebas, perhatikan escaping (jangan menaruh input mentah ke `innerHTML`; gunakan `innerText`/`textContent` bila memungkinkan).
+- Kontrol klik gunakan `<button>` atau `<a>`; bila elemen lain diperlukan, beri `role="button"`, `tabindex="0"`, dan `aria-label`. Setiap halaman punya satu `<h1>` terlihat dan urutan heading tidak melompat.
+- Render daftar memakai template string + `innerHTML`. Escape teks Firestore dengan `esc()` dari `src/lib/util.js`; untuk teks yang tidak perlu markup, gunakan `textContent`/`innerText`.
 - Field data bisa kosong. Beri guard, mis. `prod.specs` mungkin tidak ada: pakai `(prod.specs || [])`.
+
+## Overlay dan dialog
+
+- Overlay publik memakai `data-overlay="nama"` pada akar dan panel `role="dialog"`, `aria-modal="true"`, `tabindex="-1"`, serta nama lewat `aria-label`/`aria-labelledby`.
+- Buka/tutup melalui `window.overlayRiwayat.buka(nama, tutupLangsung)` dan `window.overlayRiwayat.tutup(nama)`; skrip di `Layout.astro` mengurus riwayat, Esc, fokus, dan latar `inert`.
+- Dialog admin berdiri sendiri; `MutationObserver` di `admin.astro` mengurus fokus/latar, dan listener keyboard mengurus Esc serta perangkap Tab.
 
 ## Perangkap ClientRouter (View Transitions)
 
@@ -28,12 +35,13 @@ applyTo: "src/pages/**,src/components/**,src/layouts/**,src/lib/store.js"
 5. Isi DOM `Header`/`BottomNav` ter-reset saat pindah halaman (mis. badge keranjang). Render ulang dari state; `store.js` sudah memanggil `window.updateCartCounter()` di `astro:page-load`.
 6. Modal/elemen yang dibuat per halaman perlu dipasang ulang listener-nya tiap kunjungan (lihat `setupArticleModals` di `artikel.astro`).
 7. Navigasi antar tab sengaja **tanpa animasi** (dimatikan di `globals.css`). Jangan menghidupkan kembali animasi view transition.
+8. `#hero-slide` dan `#katalog` dipakai oleh `hero-scroll.js`; jangan menambah `scroll-snap` atau `scroll-behavior` CSS untuk hero.
 
 ## Layout dan sentuhan
 
 - Mobile-first, uji mental di lebar 360px.
 - Bottom nav fixed: konten utama wajib `pb-24` (pada `md:` kembali normal).
-- Target sentuh minimal ~40px. Tombol/elemen klik diberi `cursor-pointer`.
+- Target sentuh minimal ~40px untuk elemen baru. Tombol/elemen klik diberi `cursor-pointer`.
 - Halaman baru: tambahkan tautan di `Header.astro` **dan** `BottomNav.astro` bila perlu, dengan `data-astro-prefetch` dan logika `pathname` yang sama.
 - Kategori produk ditulis manual di `index.astro` (tombol filter) **dan** `admin.astro` (dropdown form). Ubah keduanya sekaligus.
 

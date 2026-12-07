@@ -15,7 +15,7 @@ applyTo: "**/*.astro,src/styles/**,src/lib/store.js"
 
 - Aksen merah `#dc2626` (gradient `#ef4444` ke `#dc2626`), putih, slate.
 - Warna fungsional: emerald (WhatsApp / stok tersedia), orange (Second), rose (habis). Jangan menambah warna baru tanpa alasan kuat.
-- Sudut membulat, bayangan tipis, gaya bento card. Font: Inter (isi), Outfit (judul, `font-display`), JetBrains Mono (label/spek).
+- Sudut membulat, bayangan tipis, gaya bento card. Font: Inter (isi), Outfit (judul, `font-display`); `font-mono` memakai monospace sistem.
 - Minimalis dan lapang. Tidak menambah elemen dekoratif.
 
 ## Performa (prioritas: HP kelas menengah, koneksi biasa)
@@ -23,6 +23,8 @@ applyTo: "**/*.astro,src/styles/**,src/lib/store.js"
 Target Lighthouse mobile: LCP < 2,5 dtk, CLS mendekati 0, INP < 200 ms.
 
 - **Hindari di mobile**: `backdrop-blur`, bayangan besar, `will-change` berlebihan, animasi yang memicu layout.
+- Bayangan maksimal `shadow-sm`/`shadow-md`; jangan gunakan `shadow-lg`/`shadow-xl`/`shadow-2xl`. Maksimal 4 preconnect di `Layout.astro`.
+- Di katalog, 4 kartu pertama di HP eager dengan `fetchpriority="high"`; 9 kartu pertama eager di desktop. Hero desktop memakai gradien statis `.hero-merona`, tanpa blur, `mix-blend-mode`, atau animasi.
 - Animasi (bila benar-benar perlu) hanya `transform` dan `opacity`, singkat.
 - Perpindahan antar halaman sengaja tanpa animasi (diatur di `globals.css`). Jangan dihidupkan kembali.
 - Bersihkan efek berat bila sedang menyentuh bagian itu, tapi jangan melebar ke file lain tanpa diminta.
@@ -35,5 +37,5 @@ Target Lighthouse mobile: LCP < 2,5 dtk, CLS mendekati 0, INP < 200 ms.
 
 - Uji mental di lebar 360px dulu, baru `sm:`/`md:`/`lg:`.
 - Konten utama punya `pb-24` karena bottom nav fixed (hilang di `md:`).
-- Target sentuh minimal ~40px.
+- Target sentuh minimal ~40px untuk elemen baru.
 - Jangan membuat horizontal scroll tidak sengaja di 360px (cek teks panjang, `min-w`, grid).
