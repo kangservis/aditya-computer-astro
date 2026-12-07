@@ -10,21 +10,24 @@ import Layout from "../layouts/Layout.astro";
         <span class="text-red-600 font-semibold text-xs uppercase tracking-widest">
           Komunikasi Langsung
         </span>
-        <h2 class="font-display font-medium text-xl sm:text-3xl text-slate-900">
+        <h1 class="font-display font-medium text-xl sm:text-3xl text-slate-900">
           Kontak Kami
-        </h2>
+        </h1>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 max-w-4xl mx-auto items-stretch">
         <!-- CARD INFORMASI KONTAK -->
         <div class="bento-card p-6 md:p-8 space-y-6 bg-white/95 flex flex-col justify-center">
-          <h3 class="font-display font-bold text-slate-800 text-base md:text-lg">
+          <h2 class="font-display font-bold text-slate-800 text-base md:text-lg">
             Informasi Pembayaran & Kontak
-          </h3>
+          </h2>
           <div class="space-y-4 w-full">
             <div
+              role="button"
+              tabindex="0"
+              aria-label="Salin nomor WhatsApp"
               onclick="window.copyText('081297933936', 'Nomor WhatsApp berhasil disalin!')"
-              class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-2xl hover:border-emerald-300 hover:bg-emerald-50 active:bg-emerald-100 active:scale-[0.98] hover:shadow-sm cursor-pointer transition-colors group"
+              class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-2xl hover:border-emerald-300 hover:bg-emerald-50 active:bg-emerald-100 active:scale-[0.98] hover:shadow-sm cursor-pointer transition-colors group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
             >
               <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl shrink-0">
                 <i class="ri-whatsapp-line"></i>
@@ -41,8 +44,11 @@ import Layout from "../layouts/Layout.astro";
             </div>
 
             <div
+              role="button"
+              tabindex="0"
+              aria-label="Salin nomor rekening BRI"
               onclick="window.copyText('320801046217539', 'Nomor Rekening BRI berhasil disalin!')"
-              class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-2xl hover:border-blue-300 hover:bg-blue-50 active:bg-blue-100 active:scale-[0.98] hover:shadow-sm cursor-pointer transition-colors group"
+              class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-2xl hover:border-blue-300 hover:bg-blue-50 active:bg-blue-100 active:scale-[0.98] hover:shadow-sm cursor-pointer transition-colors group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
             >
               <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl shrink-0">
                 <i class="ri-bank-card-line"></i>
@@ -62,9 +68,9 @@ import Layout from "../layouts/Layout.astro";
 
         <!-- CARD FORM KONSULTASI -->
         <div class="bento-card p-6 md:p-8 space-y-6 bg-white/95 !overflow-visible flex flex-col justify-center">
-          <h3 class="font-display font-bold text-slate-800 text-base md:text-lg">
+          <h2 class="font-display font-bold text-slate-800 text-base md:text-lg">
             Form Konsultasi Cepat
-          </h3>
+          </h2>
           <div class="space-y-4">
             <input
               type="text"
@@ -91,23 +97,32 @@ import Layout from "../layouts/Layout.astro";
                 class="absolute left-0 right-0 top-full mt-2 bento-card p-2 !bg-white shadow-xl transition-colors duration-300 translate-y-2 opacity-0 pointer-events-none hidden z-[60]"
               >
                 <ul class="text-[13px] text-slate-700 font-medium space-y-1">
-                  <li
-                    onclick="window.selectWaSubject('Tanya stok laptop / aksesoris')"
-                    class="px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-                  >
-                    Tanya stok laptop / aksesoris
+                  <li>
+                    <button
+                      type="button"
+                      onclick="window.selectWaSubject('Tanya stok laptop / aksesoris')"
+                      class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+                    >
+                      Tanya stok laptop / aksesoris
+                    </button>
                   </li>
-                  <li
-                    onclick="window.selectWaSubject('Konsultasi perbaikan laptop rusak')"
-                    class="px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-                  >
-                    Konsultasi perbaikan laptop rusak
+                  <li>
+                    <button
+                      type="button"
+                      onclick="window.selectWaSubject('Konsultasi perbaikan laptop rusak')"
+                      class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+                    >
+                      Konsultasi perbaikan laptop rusak
+                    </button>
                   </li>
-                  <li
-                    onclick="window.selectWaSubject('Pengadaan PC Kantor / Sekolah')"
-                    class="px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-                  >
-                    Pengadaan PC Kantor / Sekolah
+                  <li>
+                    <button
+                      type="button"
+                      onclick="window.selectWaSubject('Pengadaan PC Kantor / Sekolah')"
+                      class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+                    >
+                      Pengadaan PC Kantor / Sekolah
+                    </button>
                   </li>
                 </ul>
               </div>

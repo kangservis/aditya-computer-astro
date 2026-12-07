@@ -114,9 +114,9 @@ import "../styles/globals.css";
             class="w-10 h-10 rounded-lg border border-slate-100"
           />
           <div>
-            <h2 class="font-display font-bold text-lg leading-none">
+            <h1 class="font-display font-bold text-lg leading-none">
               Admin Area
-            </h2>
+            </h1>
             <p class="text-[10px] text-slate-500">
               Aditya Computer - IT Solution Partner
             </p>
@@ -181,13 +181,13 @@ import "../styles/globals.css";
                   class="px-4 py-3 cursor-pointer hover:bg-slate-100 hover:text-slate-700 transition-colors"
                   onclick="window.sortProducts('name')"
                 >
-                  <div class="flex items-center gap-1">
+                  <button type="button" class="flex items-center gap-1 uppercase text-[10px] font-bold tracking-wider text-slate-500 hover:text-slate-700 cursor-pointer">
                     Produk{" "}
                     <i
                       id="sort-icon-name"
                       class="ri-arrow-up-down-line sort-icon text-slate-400"
                     ></i>
-                  </div>
+                  </button>
                 </th>
                 <th class="px-4 py-3">
                   <button
@@ -203,25 +203,25 @@ import "../styles/globals.css";
                   class="px-4 py-3 cursor-pointer hover:bg-slate-100 hover:text-slate-700 transition-colors"
                   onclick="window.sortProducts('price')"
                 >
-                  <div class="flex items-center gap-1">
+                  <button type="button" class="flex items-center gap-1 uppercase text-[10px] font-bold tracking-wider text-slate-500 hover:text-slate-700 cursor-pointer">
                     Harga{" "}
                     <i
                       id="sort-icon-price"
                       class="ri-arrow-up-down-line sort-icon text-slate-400"
                     ></i>
-                  </div>
+                  </button>
                 </th>
                 <th
                   class="px-4 py-3 cursor-pointer hover:bg-slate-100 hover:text-slate-700 transition-colors text-center"
                   onclick="window.sortProducts('stock')"
                 >
-                  <div class="flex items-center justify-center gap-1">
+                  <button type="button" class="flex items-center justify-center gap-1 uppercase text-[10px] font-bold tracking-wider text-slate-500 hover:text-slate-700 cursor-pointer">
                     Stok{" "}
                     <i
                       id="sort-icon-stock"
                       class="ri-arrow-up-down-line sort-icon text-slate-400"
                     ></i>
-                  </div>
+                  </button>
                 </th>
                 <th class="px-4 py-3 text-right">Aksi</th>
               </tr>
@@ -267,7 +267,7 @@ import "../styles/globals.css";
         onclick="window.closeProductForm()"
         class="absolute inset-0 cursor-pointer"
       ></div>
-      <div class="bg-white rounded-2xl p-5 sm:p-6 max-w-2xl w-full relative z-10 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title-produk" tabindex="-1" class="outline-none bg-white rounded-2xl p-5 sm:p-6 max-w-2xl w-full relative z-10 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h3
             id="modal-title-produk"
@@ -293,7 +293,7 @@ import "../styles/globals.css";
                 type="text"
                 id="form-prod-name"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
             <div class="space-y-1">
@@ -304,7 +304,7 @@ import "../styles/globals.css";
                 type="text"
                 id="form-prod-brand"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
             <div class="space-y-1">
@@ -314,7 +314,7 @@ import "../styles/globals.css";
               <select
                 id="form-prod-category"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               >
                 <option value="Laptop">Laptop</option>
                 <option value="AIO dan PC">AIO dan PC</option>
@@ -331,7 +331,7 @@ import "../styles/globals.css";
               <select
                 id="form-prod-condition"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               >
                 <option value="Baru">Baru</option>
                 <option value="Second">Second</option>
@@ -346,7 +346,7 @@ import "../styles/globals.css";
                 id="form-prod-stock"
                 required
                 min="0"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
             <div class="space-y-1 sm:col-span-2">
@@ -358,7 +358,7 @@ import "../styles/globals.css";
                 id="form-prod-price"
                 required
                 min="0"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
             <div class="space-y-1 sm:col-span-2">
@@ -369,7 +369,7 @@ import "../styles/globals.css";
                 id="form-prod-desc"
                 required
                 rows="3"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               ></textarea>
             </div>
             <!-- Ganti bagian label spesifikasi ini -->
@@ -381,7 +381,7 @@ import "../styles/globals.css";
                 type="text"
                 id="form-prod-specs"
                 placeholder="RAM 8GB; SSD 256GB; 13,3 inch"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
 
@@ -450,7 +450,7 @@ import "../styles/globals.css";
         onclick="window.closeArticleForm()"
         class="absolute inset-0 cursor-pointer"
       ></div>
-      <div class="bg-white rounded-2xl p-5 sm:p-6 max-w-2xl w-full relative z-10 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title-artikel" tabindex="-1" class="outline-none bg-white rounded-2xl p-5 sm:p-6 max-w-2xl w-full relative z-10 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h3
             id="modal-title-artikel"
@@ -476,7 +476,7 @@ import "../styles/globals.css";
                 type="text"
                 id="form-art-title"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
             <div class="space-y-1">
@@ -488,7 +488,7 @@ import "../styles/globals.css";
                 id="form-art-readtime"
                 placeholder="Contoh: 3 menit baca"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
             <div class="space-y-1">
@@ -500,7 +500,7 @@ import "../styles/globals.css";
                 id="form-art-date"
                 placeholder="Contoh: 15 Juni 2026"
                 required
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               />
             </div>
             <div class="space-y-1 sm:col-span-2">
@@ -549,7 +549,7 @@ import "../styles/globals.css";
                 id="form-art-excerpt"
                 required
                 rows="2"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               ></textarea>
             </div>
             <div class="space-y-1 sm:col-span-2">
@@ -560,7 +560,7 @@ import "../styles/globals.css";
                 id="form-art-content"
                 required
                 rows="6"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none"
               ></textarea>
             </div>
           </div>
@@ -589,11 +589,11 @@ import "../styles/globals.css";
       id="confirm-modal"
       class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
     >
-      <div class="bg-white rounded-2xl p-5 sm:p-6 max-w-sm w-full relative z-10 space-y-4 text-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="confirm-judul" tabindex="-1" class="outline-none bg-white rounded-2xl p-5 sm:p-6 max-w-sm w-full relative z-10 space-y-4 text-center">
         <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-3xl mb-2">
           <i class="ri-error-warning-fill"></i>
         </div>
-        <h3 class="font-display font-bold text-lg text-slate-900">
+        <h3 id="confirm-judul" class="font-display font-bold text-lg text-slate-900">
           Hapus Data?
         </h3>
         <p class="text-xs text-slate-500">
@@ -621,11 +621,11 @@ import "../styles/globals.css";
       id="logout-modal"
       class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
     >
-      <div class="bg-white rounded-2xl p-5 sm:p-6 max-w-sm w-full relative z-10 space-y-4 text-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="logout-judul" tabindex="-1" class="outline-none bg-white rounded-2xl p-5 sm:p-6 max-w-sm w-full relative z-10 space-y-4 text-center">
         <div class="w-16 h-16 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center mx-auto text-3xl mb-2">
           <i class="ri-logout-box-r-line"></i>
         </div>
-        <h3 class="font-display font-bold text-lg text-red-600">
+        <h3 id="logout-judul" class="font-display font-bold text-lg text-red-600">
           Keluar Dashboard?
         </h3>
         <p class="text-xs text-slate-500">
@@ -653,54 +653,75 @@ import "../styles/globals.css";
       class="hidden fixed z-[60] w-48 bento-card p-2 border border-slate-200"
     >
       <ul class="text-[10px] md:text-xs text-slate-700 font-semibold space-y-1">
-        <li
-          data-admin-category="Semua Kategori"
-          onclick="window.selectAdminCategory('Semua Kategori')"
-          class="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors text-red-600 bg-red-50"
-        >
-          Semua Kategori
+        <li>
+          <button
+            type="button"
+            data-admin-category="Semua Kategori"
+            onclick="window.selectAdminCategory('Semua Kategori')"
+            class="block w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors text-red-600 bg-red-50 focus-visible:bg-red-50 focus-visible:text-red-600"
+          >
+            Semua Kategori
+          </button>
         </li>
-        <li
-          data-admin-category="Laptop"
-          onclick="window.selectAdminCategory('Laptop')"
-          class="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-        >
-          Laptop
+        <li>
+          <button
+            type="button"
+            data-admin-category="Laptop"
+            onclick="window.selectAdminCategory('Laptop')"
+            class="block w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+          >
+            Laptop
+          </button>
         </li>
-        <li
-          data-admin-category="AIO dan PC"
-          onclick="window.selectAdminCategory('AIO dan PC')"
-          class="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-        >
-          AIO dan PC
+        <li>
+          <button
+            type="button"
+            data-admin-category="AIO dan PC"
+            onclick="window.selectAdminCategory('AIO dan PC')"
+            class="block w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+          >
+            AIO dan PC
+          </button>
         </li>
-        <li
-          data-admin-category="Monitor"
-          onclick="window.selectAdminCategory('Monitor')"
-          class="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-        >
-          Monitor
+        <li>
+          <button
+            type="button"
+            data-admin-category="Monitor"
+            onclick="window.selectAdminCategory('Monitor')"
+            class="block w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+          >
+            Monitor
+          </button>
         </li>
-        <li
-          data-admin-category="Printer & Scanner"
-          onclick="window.selectAdminCategory('Printer & Scanner')"
-          class="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-        >
-          Printer & Scanner
+        <li>
+          <button
+            type="button"
+            data-admin-category="Printer & Scanner"
+            onclick="window.selectAdminCategory('Printer & Scanner')"
+            class="block w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+          >
+            Printer & Scanner
+          </button>
         </li>
-        <li
-          data-admin-category="Networking"
-          onclick="window.selectAdminCategory('Networking')"
-          class="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-        >
-          Networking
+        <li>
+          <button
+            type="button"
+            data-admin-category="Networking"
+            onclick="window.selectAdminCategory('Networking')"
+            class="block w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+          >
+            Networking
+          </button>
         </li>
-        <li
-          data-admin-category="Aksesoris Lainnya"
-          onclick="window.selectAdminCategory('Aksesoris Lainnya')"
-          class="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors"
-        >
-          Aksesoris Lainnya
+        <li>
+          <button
+            type="button"
+            data-admin-category="Aksesoris Lainnya"
+            onclick="window.selectAdminCategory('Aksesoris Lainnya')"
+            class="block w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 hover:text-red-600 cursor-pointer transition-colors focus-visible:bg-red-50 focus-visible:text-red-600"
+          >
+            Aksesoris Lainnya
+          </button>
         </li>
       </ul>
     </div>
@@ -1497,6 +1518,105 @@ import "../styles/globals.css";
             window.closeConfirmModal();
           }
         });
+
+      const MODAL_ADMIN = [
+        { id: "product-modal", tutup: () => window.closeProductForm() },
+        { id: "article-modal", tutup: () => window.closeArticleForm() },
+        { id: "confirm-modal", tutup: () => window.closeConfirmModal() },
+        { id: "logout-modal", tutup: () => window.closeLogoutModal() },
+      ];
+      let latarInert = [];
+      let pemicuModal = null;
+      let adaModalTerbuka = false;
+
+      function modalTeratas() {
+        for (let i = MODAL_ADMIN.length - 1; i >= 0; i--) {
+          const el = document.getElementById(MODAL_ADMIN[i].id);
+          if (el && !el.classList.contains("hidden")) {
+            return { ...MODAL_ADMIN[i], el };
+          }
+        }
+        return null;
+      }
+
+      function perbaruiLatarAdmin(atas) {
+        latarInert.forEach((el) => el.removeAttribute("inert"));
+        latarInert = [];
+        if (!atas) return;
+        Array.from(document.body.children).forEach((el) => {
+          if (
+            el === atas.el ||
+            el.id === "toast-container" ||
+            el.tagName === "SCRIPT" ||
+            el.hasAttribute("inert")
+          ) {
+            return;
+          }
+          el.setAttribute("inert", "");
+          latarInert.push(el);
+        });
+      }
+
+      const pengamatModal = new MutationObserver(() => {
+        const atas = modalTeratas();
+        if (atas && !adaModalTerbuka) pemicuModal = document.activeElement;
+        adaModalTerbuka = Boolean(atas);
+        perbaruiLatarAdmin(atas);
+        if (atas) {
+          atas.el.querySelector('[role="dialog"]')?.focus({ preventScroll: true });
+        } else if (pemicuModal && pemicuModal.isConnected) {
+          pemicuModal.focus({ preventScroll: true });
+          pemicuModal = null;
+        }
+      });
+
+      MODAL_ADMIN.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el) pengamatModal.observe(el, { attributes: true, attributeFilter: ["class"] });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        const atas = modalTeratas();
+        if (!atas) return;
+        if (event.key === "Escape" && !event.defaultPrevented) {
+          event.preventDefault();
+          atas.tutup();
+          return;
+        }
+        if (event.key !== "Tab") return;
+        const dialog = atas.el.querySelector('[role="dialog"]');
+        if (!dialog) return;
+        const fokusables = dialog.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        const terlihat = Array.from(fokusables).filter(
+          (el) => el.offsetParent !== null,
+        );
+        if (!terlihat.length) {
+          event.preventDefault();
+          dialog.focus({ preventScroll: true });
+          return;
+        }
+        const pertama = terlihat[0];
+        const terakhir = terlihat[terlihat.length - 1];
+        if (
+          event.shiftKey &&
+          (document.activeElement === dialog ||
+            document.activeElement === pertama ||
+            !dialog.contains(document.activeElement))
+        ) {
+          event.preventDefault();
+          terakhir.focus();
+        } else if (
+          !event.shiftKey &&
+          (document.activeElement === dialog ||
+            document.activeElement === terakhir ||
+            !dialog.contains(document.activeElement))
+        ) {
+          event.preventDefault();
+          pertama.focus();
+        }
+      });
     </script>
   </body>
 </html>

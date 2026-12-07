@@ -60,21 +60,56 @@ const {
 
     <script is:inline>
       // Riwayat overlay: gestur "kembali" di HP menutup overlay teratas, bukan keluar halaman.
+      // Juga mengurus tombol Esc, fokus masuk/keluar dialog, dan menonaktifkan latar di belakang overlay.
       // Harus terpasang SEBELUM <ClientRouter /> agar popstate overlay ditangani lebih dulu.
       (function () {
         if (window.overlayRiwayat) return;
-        var tumpukan = []; // overlay yang sedang terbuka: { nama, tutup }
+        var tumpukan = []; // overlay yang sedang terbuka: { nama, tutup, pemicu }
         var kedalaman = 0; // jumlah entri riwayat milik overlay
+        var diInertkan = [];
         // Entri overlay basi (mis. setelah muat ulang): bersihkan penandanya
         if (history.state && history.state.overlayDepth) {
           history.replaceState(Object.assign({}, history.state, { overlayDepth: 0 }), "");
         }
+        function akar(nama) {
+          return document.querySelector('[data-overlay="' + nama + '"]');
+        }
+        function panel(nama) {
+          var el = akar(nama);
+          if (!el) return null;
+          return el.getAttribute("role") === "dialog" ? el : el.querySelector('[role="dialog"]');
+        }
+        function fokuskan(el) {
+          if (el && el.isConnected && typeof el.focus === "function") {
+            try { el.focus({ preventScroll: true }); } catch (e) {}
+          }
+        }
+        function perbaruiLatar() {
+          diInertkan.forEach(function (el) { el.removeAttribute("inert"); });
+          diInertkan = [];
+          if (!tumpukan.length) return;
+          var pucuk = akar(tumpukan[tumpukan.length - 1].nama);
+          if (!pucuk) return;
+          while (pucuk.parentElement && pucuk.parentElement !== document.body) pucuk = pucuk.parentElement;
+          Array.prototype.forEach.call(document.body.children, function (el) {
+            if (el === pucuk || el.id === "toast-container" || el.tagName === "SCRIPT" || el.hasAttribute("inert")) return;
+            el.setAttribute("inert", "");
+            diInertkan.push(el);
+          });
+        }
+        function selesai(item) {
+          perbaruiLatar();
+          if (tumpukan.length) fokuskan(panel(tumpukan[tumpukan.length - 1].nama));
+          else fokuskan(item.pemicu);
+        }
         window.overlayRiwayat = {
           buka: function (nama, tutup) {
             for (var i = 0; i < tumpukan.length; i++) if (tumpukan[i].nama === nama) return;
-            tumpukan.push({ nama: nama, tutup: tutup });
+            tumpukan.push({ nama: nama, tutup: tutup, pemicu: document.activeElement });
             kedalaman++;
             history.pushState(Object.assign({}, history.state, { overlayDepth: kedalaman }), "");
+            perbaruiLatar();
+            fokuskan(panel(nama));
           },
           tutup: function (nama) {
             var idx = -1;
@@ -83,6 +118,7 @@ const {
             var adalahPuncak = idx === tumpukan.length - 1;
             var item = tumpukan.splice(idx, 1)[0];
             item.tutup();
+            selesai(item);
             if (adalahPuncak) history.back();
           },
         };
@@ -91,12 +127,53 @@ const {
           if (baru >= kedalaman) return; // bukan urusan overlay: biarkan router Astro
           e.stopImmediatePropagation();
           kedalaman = baru;
-          while (tumpukan.length > baru) tumpukan.pop().tutup();
+          while (tumpukan.length > baru) {
+            var item = tumpukan.pop();
+            item.tutup();
+            selesai(item);
+          }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape" || e.defaultPrevented || !tumpukan.length) return;
+          e.preventDefault();
+          window.overlayRiwayat.tutup(tumpukan[tumpukan.length - 1].nama);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Tab" || !tumpukan.length) return;
+          var dialog = panel(tumpukan[tumpukan.length - 1].nama);
+          if (!dialog) return;
+          var fokusables = dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+          var terlihat = Array.prototype.filter.call(fokusables, function (el) {
+            return el.offsetParent !== null;
+          });
+          if (!terlihat.length) {
+            e.preventDefault();
+            fokuskan(dialog);
+            return;
+          }
+          var pertama = terlihat[0];
+          var terakhir = terlihat[terlihat.length - 1];
+          if (e.shiftKey && (document.activeElement === dialog || document.activeElement === pertama || !dialog.contains(document.activeElement))) {
+            e.preventDefault();
+            fokuskan(terakhir);
+          } else if (!e.shiftKey && (document.activeElement === dialog || document.activeElement === terakhir || !dialog.contains(document.activeElement))) {
+            e.preventDefault();
+            fokuskan(pertama);
+          }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          var el = e.target;
+          if (!el || !el.getAttribute || el.getAttribute("role") !== "button") return;
+          if (el.tagName === "BUTTON" || el.tagName === "A") return;
+          e.preventDefault();
+          el.click();
         });
         // Setelah pindah halaman, DOM modal baru: kosongkan catatan
         document.addEventListener("astro:after-swap", function () {
           tumpukan.length = 0;
           kedalaman = 0;
+          diInertkan = [];
         });
       })();
     </script>
