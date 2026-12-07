@@ -1,22 +1,61 @@
 // File: src/lib/store.js
-import { getProxyUrl, esc } from "./util.js";
+import { getProxyUrl, formatRupiah, esc } from "./util.js";
 
 // --- 1. INISIALISASI KERANJANG DARI PENYIMPANAN BROWSER ---
-// Mengambil data lama jika ada, atau buat array kosong jika baru
-let cart = JSON.parse(localStorage.getItem("aditya_cart")) || [];
+// Membaca keranjang lama dengan aman dan membuang entri yang tidak valid.
+function bacaKeranjang() {
+  let isiTersimpan;
+  try {
+    isiTersimpan = localStorage.getItem("aditya_cart");
+  } catch {
+    return [];
+  }
+  if (!isiTersimpan) return [];
+
+  let data;
+  try {
+    data = JSON.parse(isiTersimpan);
+  } catch {
+    try {
+      localStorage.removeItem("aditya_cart");
+    } catch {}
+    return [];
+  }
+  if (!Array.isArray(data)) return [];
+
+  return data
+    .filter(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        item.product &&
+        typeof item.product === "object" &&
+        !Array.isArray(item.product) &&
+        typeof item.product.id === "string" &&
+        typeof item.quantity === "number" &&
+        Number.isFinite(item.quantity) &&
+        item.quantity > 0,
+    )
+    .map((item) => ({ ...item, quantity: Math.floor(item.quantity) }))
+    .filter((item) => item.quantity > 0);
+}
+
+let cart = bacaKeranjang();
+let peringatanSimpanKeranjangDitampilkan = false;
 
 // Fungsi simpan otomatis setiap ada perubahan
 function saveCart() {
-  localStorage.setItem("aditya_cart", JSON.stringify(cart));
-}
-
-// Format Rupiah (diambil dari logika lama)
-function formatRupiah(num) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(num);
+  try {
+    localStorage.setItem("aditya_cart", JSON.stringify(cart));
+  } catch {
+    if (!peringatanSimpanKeranjangDitampilkan) {
+      peringatanSimpanKeranjangDitampilkan = true;
+      window.showNotification(
+        "Keranjang tidak bisa disimpan di perangkat ini. Isinya hilang bila halaman dimuat ulang.",
+        "warning",
+      );
+    }
+  }
 }
 
 // --- 2. FITUR NOTIFIKASI KECIL (TOAST) ---
@@ -226,7 +265,7 @@ window.submitOrder = () => {
   saveCart();
   window.updateCartCounter();
   window.toggleCheckoutModal(false);
-  window.open(link, "_blank");
+  window.open(link, "_blank", "noopener,noreferrer");
 };
 
 // --- 5. LOGIKA UI MODAL DETAIL & SLIDER ---
@@ -413,21 +452,6 @@ function tutupLightboxLangsung() {
 window.closeLightbox = () => {
   if (window.overlayRiwayat) window.overlayRiwayat.tutup("lightbox");
   else tutupLightboxLangsung();
-};
-
-window.updateCartCounter = () => {
-  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
-  const counter = document.getElementById("cart-count");
-  if (counter) {
-    if (totalItems > 0) {
-      counter.innerText = totalItems;
-      counter.classList.remove("hidden");
-      counter.classList.add("inline-flex");
-    } else {
-      counter.classList.add("hidden");
-      counter.classList.remove("inline-flex"); // <-- Ini yang ditambahkan
-    }
-  }
 };
 
 // Memaksa angka keranjang muncul lagi setiap kali pengunjung pindah halaman

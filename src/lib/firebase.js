@@ -1,6 +1,6 @@
 // File: src/lib/firebase.js
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 // Mengambil kunci rahasia dari file .env
 const firebaseConfig = {
@@ -15,20 +15,5 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
-
-// Fungsi Ambil Data
-export async function fetchProductsFromFirebase() {
-  try {
-    const querySnapshot = await getDocs(collection(db, "products"));
-    const tempProducts = [];
-    querySnapshot.forEach((doc) => {
-      tempProducts.push({ id: doc.id, ...doc.data() });
-    });
-    return tempProducts;
-  } catch (error) {
-    console.error("Gagal mengambil data dari Firebase:", error);
-    return [];
-  }
-}
 
 export { getProxyUrl, formatRupiah } from "./util.js";

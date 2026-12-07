@@ -742,6 +742,7 @@ import "../styles/globals.css";
       let currentAdminTab = "produk";
       let ALL_PRODUCTS = [];
       let ALL_ARTICLES = [];
+      let artikelSudahDimuat = false;
       let adminCategoryFilter = "Semua";
 
       function closeAdminCategoryMenu() {
@@ -1020,7 +1021,7 @@ import "../styles/globals.css";
         document.getElementById(`content-${tab}`).classList.remove("hidden");
         document.getElementById("btn-add-new").innerHTML =
           `<i class="ri-add-line"></i> <span>${tab === "produk" ? "Produk Baru" : "Artikel Baru"}</span>`;
-        if (tab === "artikel" && ALL_ARTICLES.length === 0) loadArticles();
+        if (tab === "artikel" && !artikelSudahDimuat) loadArticles();
       };
 
       window.openForm = () => {
@@ -1056,6 +1057,8 @@ import "../styles/globals.css";
         } else {
           loginContainer.classList.remove("hidden");
           dashboardContainer.classList.add("hidden");
+          ALL_ARTICLES = [];
+          artikelSudahDimuat = false;
         }
       });
 
@@ -1346,6 +1349,7 @@ import "../styles/globals.css";
           querySnapshot.forEach((doc) =>
             ALL_ARTICLES.push({ id: doc.id, ...doc.data() }),
           );
+          artikelSudahDimuat = true;
           renderTableArtikel();
         } catch (error) {
           tbody.innerHTML =

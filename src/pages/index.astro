@@ -233,14 +233,19 @@ import Layout from "../layouts/Layout.astro";
     window.currentCondition = "Semua";
 
     loadCollection("products", (data) => {
-      ALL_PRODUCTS = data.slice().sort((a, b) => {
-        const tersediaA = Number(a.stock) > 0;
-        const tersediaB = Number(b.stock) > 0;
-        if (tersediaA !== tersediaB) return tersediaA ? -1 : 1;
-        const nameA = (a.name || "").toString().toLowerCase();
-        const nameB = (b.name || "").toString().toLowerCase();
-        return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
-      });
+      ALL_PRODUCTS = data
+        .map((product) => ({
+          ...product,
+          stock: Number(product.stock) || 0,
+        }))
+        .sort((a, b) => {
+          const tersediaA = Number(a.stock) > 0;
+          const tersediaB = Number(b.stock) > 0;
+          if (tersediaA !== tersediaB) return tersediaA ? -1 : 1;
+          const nameA = (a.name || "").toString().toLowerCase();
+          const nameB = (b.name || "").toString().toLowerCase();
+          return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
+        });
       window.PRODUCTS_DATA = ALL_PRODUCTS;
       window.filterProducts(); // render ulang sambil menghormati filter/pencarian aktif
     }).catch((error) => {
@@ -300,7 +305,7 @@ import Layout from "../layouts/Layout.astro";
             `</div>`
           : "";
 
-      const outOfStock = prod.stock === 0;
+      const outOfStock = prod.stock <= 0;
       const labelHabisHtml = outOfStock
         ? '<div class="absolute inset-0 bg-black/60 flex items-center justify-center z-30 pointer-events-none"><span class="text-white text-[10px] md:text-xs font-bold px-2 py-1 bg-red-600 rounded">SOLD OUT</span></div>'
         : "";
